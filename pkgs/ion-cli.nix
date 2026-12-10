@@ -1,4 +1,4 @@
-{ rustPlatform, fetchCrate, lib }:
+{ rustPlatform, fetchCrate, lib, pkg-config, oniguruma, zstd }:
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "ion-cli";
   version = "0.12.1";
@@ -9,6 +9,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
   };
 
   cargoHash = "sha256-7PM06Guc9PnUblOZfCspIVbKor9y8Imxewjacvdx7Yc=";
+
+  nativeBuildInputs = [
+    pkg-config  # for system dependencies
+  ];
+
+  # system dependencies to satisfy Rust dependencies
+  buildInputs = [
+    oniguruma  # onig_sys
+    zstd  # zstd-sys
+  ];
 
   checkFlags = [
     # failed to execute 'cargo clean': Os { code: 2, kind: NotFound, message: "No such file or directory" }
